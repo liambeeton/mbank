@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+package bank.service.v1;
+
+option go_package = "github.com/liambeeton/go-grpc-over-mtls/pb/message";
+
+message CreateAccountRequest {
+  string account_id = 1;
+}
+
+message CreateAccountResponse {
+  string account_id = 1;
+}
+
+message GetBalanceRequest {
+  string account_id = 1;
+}
+
+message GetBalanceResponse {
+  string account_id = 1;
+  int64 balance_cents = 2;
+}
+
+message DepositRequest {
+  string account_id = 1;
+  int64 amount_cents = 2;
+}
+
+message DepositResponse {
+  int64 new_balance_cents = 1;
+}
+
+message WithdrawRequest {
+  string account_id = 1;
+  int64 amount_cents = 2;
+}
+
+message WithdrawResponse {
+  int64 new_balance_cents = 1;
+}
